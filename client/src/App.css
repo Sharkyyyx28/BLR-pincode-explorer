@@ -1,0 +1,212 @@
+/* ── Shell ── */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+/* ── Hero card ── */
+.hero-card {
+  width: min(620px, 100%);
+  animation: fadeUp 0.6s var(--transition) both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Eyebrow badge ── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Heading ── */
+.hero-card h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+/* ── Subtitle ── */
+.subtitle {
+  max-width: 48ch;
+  margin: 12px 0 32px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ── Search field ── */
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+  cursor: text;
+}
+
+.search-field:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-md);
+}
+
+.search-icon {
+  color: var(--text-tertiary);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.search-field input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.search-field input::placeholder {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* ── Status row ── */
+.status-row {
+  min-height: 20px;
+  margin-top: 14px;
+  color: var(--text-tertiary);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.error-text {
+  color: var(--error);
+}
+
+/* ── Results list ── */
+.results-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+/* ── Result card ── */
+.result-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition:
+    box-shadow var(--transition),
+    transform var(--transition);
+  animation: slideIn 0.35s var(--transition) both;
+}
+
+.result-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger the result cards */
+.result-card:nth-child(1)  { animation-delay: 0ms; }
+.result-card:nth-child(2)  { animation-delay: 40ms; }
+.result-card:nth-child(3)  { animation-delay: 80ms; }
+.result-card:nth-child(4)  { animation-delay: 120ms; }
+.result-card:nth-child(5)  { animation-delay: 160ms; }
+.result-card:nth-child(6)  { animation-delay: 200ms; }
+.result-card:nth-child(7)  { animation-delay: 240ms; }
+.result-card:nth-child(8)  { animation-delay: 280ms; }
+.result-card:nth-child(9)  { animation-delay: 320ms; }
+.result-card:nth-child(10) { animation-delay: 360ms; }
+
+.result-card h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.result-card p {
+  margin: 2px 0 0;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.result-card strong {
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 24px 16px;
+    align-items: flex-start;
+    padding-top: 48px;
+  }
+
+  .hero-card h1 {
+    font-size: 1.75rem;
+  }
+
+  .result-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
